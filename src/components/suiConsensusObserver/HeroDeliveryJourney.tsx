@@ -1,8 +1,5 @@
 import styles from "./hero-delivery.module.css";
 
-// Local design examples, consistent with the comparison gallery; not measurements.
-const hops = { private: 1, remote: 20, local: 1 };
-
 function Stage({
   number,
   role,
@@ -25,11 +22,11 @@ function Stage({
     </div>
   );
 }
-function Transfer({ ms, label }: { ms: number; label: string }) {
+function Transfer({ title, label }: { title: string; label: string }) {
   return (
     <div className={styles.transfer}>
       <span aria-hidden="true">↓</span>
-      <strong>{ms} ms</strong>
+      <strong>{title}</strong>
       <small>{label}</small>
     </div>
   );
@@ -37,11 +34,7 @@ function Transfer({ ms, label }: { ms: number; label: string }) {
 
 export default function HeroDeliveryJourney() {
   return (
-    <figure
-      className={styles.panel}
-      aria-labelledby="hero-journey-title"
-      data-nosnippet
-    >
+    <figure className={styles.panel} aria-labelledby="hero-journey-title">
       <header className={styles.header}>
         <span id="hero-journey-title">THE DELIVERY JOURNEY</span>
         <span>FRANKFURT / OVH</span>
@@ -56,17 +49,17 @@ export default function HeroDeliveryJourney() {
           <Stage
             number="01"
             role="SOURCE"
-            title="Ruby validator"
-            detail="Sui consensus"
+            title="Ruby relay"
+            detail="Validator consensus data"
           />
-          <Transfer ms={hops.private} label="Private vRack" />
+          <Transfer title="Private vRack" label="OVH Frankfurt" />
           <Stage
             number="02"
             role="PROCESS"
             title="Managed fullnode"
             detail="Ruby operates"
           />
-          <Transfer ms={hops.local} label="Local application" />
+          <Transfer title="Application access" label="Your integration" />
           <Stage
             number="03"
             role="CONSUME"
@@ -76,7 +69,7 @@ export default function HeroDeliveryJourney() {
           <div className={styles.benefit}>
             Nearby infrastructure.
             <br />
-            Operations handled.
+            Relay access included.
           </div>
         </div>
         <div className={styles.route}>
@@ -91,21 +84,21 @@ export default function HeroDeliveryJourney() {
             title="Ruby validator"
             detail="Sui consensus"
           />
-          <Transfer ms={hops.private} label="Private network" />
+          <Transfer title="Private network" label="OVH Frankfurt" />
           <Stage
             number="02"
             role="FORWARD"
             title="Ruby relay"
             detail="Ruby operates"
           />
-          <Transfer ms={hops.remote} label="Public network" />
+          <Transfer title="Relay feed" label="To your infrastructure" />
           <Stage
             number="03"
             role="PROCESS"
             title="Customer fullnode"
             detail="You operate"
           />
-          <Transfer ms={hops.local} label="Local application" />
+          <Transfer title="Application access" label="Your integration" />
           <Stage
             number="04"
             role="CONSUME"
@@ -115,10 +108,9 @@ export default function HeroDeliveryJourney() {
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <strong>Illustrative timings</strong>
+        <strong>OVH Frankfurt · Lowest latency</strong>
         <span>
-          One-way network hops. Applications near their fullnodes; node
-          processing excluded.
+          Managed fullnodes include relay access over private vRack networking.
         </span>
       </figcaption>
     </figure>

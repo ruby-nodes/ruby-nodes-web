@@ -10,7 +10,7 @@ const plans = [
   {
     number: "01",
     name: "Relay access",
-    price: "$750",
+    price: "$800",
     scope: "For teams running their own observer.",
     features: [
       "Connect through a Ruby-operated relay",
@@ -21,28 +21,28 @@ const plans = [
   },
   {
     number: "02",
-    name: "Direct peering",
-    price: "$1,750",
-    scope: "A direct connection to Ruby’s validator.",
-    features: [
-      "Peer with the validator’s observer feed",
-      "One approved active observer peer",
-      "Agreed serving capacity and onboarding",
-    ],
-    action: "Discuss direct peering",
-  },
-  {
-    number: "03",
     name: "Managed infrastructure",
-    price: "$4,590",
-    prefix: "From",
+    price: "$1,650",
     scope: "Ruby hosts and operates the node.",
     features: [
       "Dedicated fullnode infrastructure",
       "Frankfurt deployment with private vRack networking",
-      "One agreed upstream connection included",
+      "Relay access included — no additional relay fee",
     ],
     action: "Plan a managed deployment",
+  },
+  {
+    number: "03",
+    name: "Direct peering",
+    price: "Coming soon",
+    comingSoon: true,
+    scope: "A direct connection to Ruby’s validator.",
+    features: [
+      "Peer with the validator’s observer feed",
+      "One approved active observer peer",
+      "Pricing to be announced",
+    ],
+    action: "Enquire about direct peering",
   },
 ];
 
@@ -59,8 +59,8 @@ export function SuiConsensusTeaser() {
             <Eyebrow>Sui Consensus Observer · Frankfurt</Eyebrow>
             <h2 id="sui-teaser-title">Get closer to Sui consensus.</h2>
             <p>
-              Direct peering, relay access and dedicated infrastructure near
-              Ruby’s validator. Choose the connection that fits your workload.
+              Relay access and managed fullnodes in OVH Frankfurt for the lowest
+              latency. Direct validator peering is coming soon.
             </p>
           </div>
           <Link className={styles.primary} href="/sui-consensus-observer">
@@ -86,10 +86,10 @@ export default function SuiConsensusObserver() {
                 Sui <span>consensus.</span>
               </h1>
               <p className={styles.lead}>
-                Connect your observer infrastructure through direct validator
-                peering or relay access. Explore a Ruby-managed fullnode in
-                Frankfurt with private vRack networking, designed to reduce
-                network distance and the work of running your own deployment.
+                Get the lowest latency from OVH Frankfurt. Connect your observer
+                through Ruby’s relay, or choose a Ruby-managed fullnode with
+                private vRack networking and relay access included. Direct
+                validator peering is coming soon.
               </p>
               <div className={styles.actions}>
                 <a className={styles.primary} href={contact}>
@@ -101,8 +101,8 @@ export default function SuiConsensusObserver() {
               </div>
               <div className={styles.heroFacts}>
                 <span>Access to validator data</span>
-                <span>Built for low latency</span>
-                <span>From $750 / month</span>
+                <span>Lowest latency · OVH Frankfurt</span>
+                <span>From $800 / month</span>
               </div>
             </div>
             <HeroDeliveryJourney />
@@ -161,16 +161,16 @@ export default function SuiConsensusObserver() {
               <span className={styles.number}>01 / CONNECT</span>
               <h3>Choose your data path</h3>
               <p>
-                Use a Ruby relay or peer directly with our validator. We agree
-                the upstream, peer identity and connection requirements with
-                your team.
+                Connect through Ruby’s relay with your own observer or a
+                Ruby-managed fullnode. Direct validator peering is coming soon,
+                with pricing to be announced.
               </p>
             </article>
             <article>
               <span className={styles.number}>02 / LOCATE</span>
               <h3>Bring the node closer</h3>
               <p>
-                Ruby can deploy and operate your fullnode in Frankfurt with
+                Ruby can deploy and operate your fullnode in OVH Frankfurt with
                 private vRack connectivity. The goal is to reduce network
                 distance and operational workload.
               </p>
@@ -200,9 +200,9 @@ export default function SuiConsensusObserver() {
               </h2>
               <p>
                 We compare validator connectivity across key regions to identify
-                strong locations for consensus infrastructure. Frankfurt
-                combines strong connectivity to individual validators with
-                access to Ruby’s validator and private vRack deployment options.
+                the lowest-latency location for our service: OVH Frankfurt.
+                Deploy alongside Ruby’s infrastructure with private vRack
+                networking, or connect your own observer through our relay.
               </p>
             </div>
             <div className={styles.study}>
@@ -217,7 +217,7 @@ export default function SuiConsensusObserver() {
                 </div>
                 <div>
                   <dt>Frankfurt</dt>
-                  <dd>Best median connectivity to individual validators</dd>
+                  <dd>Lowest latency · OVH deployment</dd>
                 </div>
               </dl>
             </div>
@@ -246,16 +246,13 @@ export default function SuiConsensusObserver() {
               <article className={styles.plan} key={plan.number}>
                 <span className={styles.number}>
                   {plan.number} /{" "}
-                  {plan.number === "03" ? "WE OPERATE" : "YOU OPERATE"}
+                  {plan.number === "02" ? "WE OPERATE" : "YOU OPERATE"}
                 </span>
                 <h3>{plan.name}</h3>
                 <p className={styles.scope}>{plan.scope}</p>
                 <div className={styles.price}>
-                  {plan.prefix && (
-                    <span className={styles.from}>{plan.prefix} </span>
-                  )}
                   <strong>{plan.price}</strong>
-                  <span>/ month</span>
+                  {!plan.comingSoon && <span>/ month</span>}
                 </div>
                 <ul>
                   {plan.features.map((feature) => (
@@ -309,14 +306,6 @@ export default function SuiConsensusObserver() {
                   useful speed difference depends on the data you need and how
                   your application consumes it.
                 </p>
-                <p>
-                  <strong>Illustrative local-preview example:</strong> a message
-                  arriving through an observer after 100 ms versus corresponding
-                  data appearing through a checkpoint-based RPC feed after 400
-                  ms would give a 300 ms arrival advantage. These figures
-                  illustrate the comparison; they are not measured service
-                  performance.
-                </p>
               </details>
               <details>
                 <summary>
@@ -328,41 +317,38 @@ export default function SuiConsensusObserver() {
                   to a remote node. That reduces network distance and gives Ruby
                   responsibility for the agreed infrastructure operations.
                 </p>
-                <p>
-                  <strong>Illustrative local-preview example:</strong> replacing
-                  a 20 ms network hop with a 1 ms private hop would remove 19 ms
-                  of transport delay.
-                </p>
               </details>
               <details>
                 <summary>
                   Relay or direct peering—which should I choose?
                 </summary>
                 <p>
-                  Relay access starts at $750/month and is the lighter starting
-                  point for teams operating their own observer. Direct peering
-                  at $1,750/month connects that observer to Ruby’s validator
-                  with fewer upstream hops. The right choice depends on your
-                  node’s location and integration; compare both paths before
-                  paying for an upgrade solely for speed.
+                  Relay access costs $800/month for teams operating their own
+                  observer. It connects your fullnode through a Ruby-operated
+                  relay. Direct validator peering will offer a connection to
+                  Ruby’s validator without the relay hop. Direct peering is
+                  coming soon; pricing will be announced later.
                 </p>
               </details>
               <details>
                 <summary>Can Ruby run the fullnode for me?</summary>
                 <p>
-                  Yes. Managed infrastructure starts from $4,590/month, with a
-                  dedicated Frankfurt fullnode, private vRack networking and one
-                  agreed upstream connection. We scope the hardware, operations
-                  and application integration with your team before deployment.
+                  Yes. A managed fullnode costs $1,650/month, including relay
+                  access. Ruby hosts and operates the node in OVH Frankfurt with
+                  private vRack networking. There is no additional $800 relay
+                  fee. We confirm the deployment scope and integration with your
+                  team before deployment.
                 </p>
               </details>
               <details>
                 <summary>Can I start small and upgrade later?</summary>
                 <p>
                   Start with relay access if you already run an observer, then
-                  discuss direct peering or managed infrastructure as your needs
-                  develop. We can compare options against your existing setup so
-                  a larger deployment has a clear purpose for your application.
+                  move to a managed fullnode with relay access included as your
+                  needs develop. Direct peering will be a future option once
+                  available. We can compare options against your existing setup
+                  so a larger deployment has a clear purpose for your
+                  application.
                 </p>
               </details>
             </div>

@@ -6,7 +6,7 @@ import SuiConsensusObserver from "@/components/suiConsensusObserver/SuiConsensus
 export const metadata: Metadata = pageMetadata(
   "/sui-consensus-observer",
   "Sui Consensus Observer Access & Managed Fullnodes | Ruby Nodes",
-  "Connect to Ruby Nodes’ Sui validator in Frankfurt through relay access or direct peering. Explore managed fullnode infrastructure with private vRack networking.",
+  "Lowest-latency Sui consensus access from OVH Frankfurt. Relay access is $800/month; managed fullnodes are $1,650/month including relay access. Direct peering coming soon.",
 );
 
 export default function SuiConsensusObserverPage() {
@@ -19,43 +19,32 @@ export default function SuiConsensusObserverPage() {
           "@id": siteUrl("/sui-consensus-observer#service"),
           name: "Sui Consensus Observer Access & Managed Fullnodes",
           description:
-            "Connect to Ruby Nodes’ Sui validator in Frankfurt through relay access or direct peering. Explore managed fullnode infrastructure with private vRack networking.",
+            "Lowest-latency Sui consensus access from OVH Frankfurt. Relay access is $800/month; managed fullnodes are $1,650/month including relay access. Direct peering coming soon.",
           url: siteUrl("/sui-consensus-observer"),
           provider: { "@id": organizationId },
           offers: [
             {
               "@type": "Offer",
               name: "Relay access",
-              price: "750",
+              price: "800",
               priceCurrency: "USD",
               url: siteUrl("/sui-consensus-observer#pricing"),
               priceSpecification: {
                 "@type": "UnitPriceSpecification",
-                price: "750",
+                price: "800",
                 priceCurrency: "USD",
                 unitText: "month",
               },
             },
             {
               "@type": "Offer",
-              name: "Direct peering",
-              price: "1750",
+              name: "Managed fullnode including relay access",
+              price: "1650",
               priceCurrency: "USD",
               url: siteUrl("/sui-consensus-observer#pricing"),
               priceSpecification: {
                 "@type": "UnitPriceSpecification",
-                price: "1750",
-                priceCurrency: "USD",
-                unitText: "month",
-              },
-            },
-            {
-              "@type": "Offer",
-              name: "Managed infrastructure — from $4,590/month",
-              url: siteUrl("/sui-consensus-observer#pricing"),
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
-                minPrice: "4590",
+                price: "1650",
                 priceCurrency: "USD",
                 unitText: "month",
               },
