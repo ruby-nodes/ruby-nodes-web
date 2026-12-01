@@ -7,7 +7,7 @@ import ProminentEcosystems from "@/components/staking/ProminentEcosystems";
 import SuccessStories from "@/components/successStories/SuccessStories";
 import { Metadata } from "next";
 import InstitutionalOverview from "@/components/institutional/InstitutionalOverview";
-import SuiConsensusTeaser from "@/components/suiConsensusObserver/SuiConsensusTeaser";
+import SpecializedInfrastructure from "@/components/infrastructure/SpecializedInfrastructure";
 
 export const metadata: Metadata = pageMetadata(
   "/",
@@ -20,7 +20,7 @@ export default function Home() {
     <div className=" bg-c-bg text-c-text">
       <Hero />
       <InstitutionalOverview />
-      <SuiConsensusTeaser />
+      <SpecializedInfrastructure />
       <SuccessStories />
       <ProminentEcosystems />
       <FAQ />

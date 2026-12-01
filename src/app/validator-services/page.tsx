@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import Container from "@/components/common/Container";
 import ValidatorStaking from "@/components/staking/ValidatorStaking";
 import { Metadata } from "next";
+import SpecializedInfrastructure from "@/components/infrastructure/SpecializedInfrastructure";
 
 export const metadata: Metadata = pageMetadata(
   "/validator-services",
@@ -38,6 +39,8 @@ export default function ValidatorServicesPage() {
         <h1 className="max-w-4xl ~text-2xl-clamped/2xl font-bold leading-[1.15]">Production validator operations with explicit responsibility boundaries</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-c-text-inactive">Ruby Nodes operates more than 15 production validators across established and emerging blockchain networks using dedicated hardware, automated provisioning and continuous monitoring.</p>
       </Container>
+
+      <SpecializedInfrastructure />
 
       <section className="border-y border-c-menu-border bg-c-container py-16">
         <Container className="grid gap-5 md:grid-cols-3">

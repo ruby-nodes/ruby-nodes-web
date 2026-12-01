@@ -67,6 +67,7 @@ export const publicPages = [
   "/",
   "/institutional",
   "/validator-services",
+  "/genlayer-node-as-a-service",
   "/protocol-services",
   "/private-infrastructure",
   "/sui-consensus-observer",
