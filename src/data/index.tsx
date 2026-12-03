@@ -45,6 +45,7 @@ import CantonIcon from "@/assets/logos/canton.svg";
 import EspressoIcon from "@/assets/logos/espresso.png";
 import PharosIcon from "@/assets/logos/pharos.png";
 import MonadIcon from "@/assets/logos/monad.svg";
+import ZeroIcon from "@/assets/logos/zero.png";
 
 const heroData = {
   title: (
@@ -264,6 +265,21 @@ const stakingData = {
       },
       ],
     Others: [
+      {
+        project: {
+          img: {
+            src: ZeroIcon,
+            alt: "Zero",
+          },
+          href: "https://layerzero.network/zero",
+        },
+        description:
+          "Zero is LayerZero's Layer 1 blockchain, separating execution from verification to support specialized Zones and the ATLAS trading engine. Ruby Nodes contributes as a genesis operator and tooling developer.",
+        button: {
+          label: "Our participation",
+          href: "/news/article/1/zero-atlas-mainnet",
+        },
+      },
       {
         project: {
           img: {
@@ -886,10 +902,10 @@ const successStoriesData = [
     facts: ["34 load-balanced RPC nodes", "17 bootnodes", "2 bare-metal systems"],
   },
   {
-    eyebrow: "Avail",
-    title: "Testnet infrastructure through genesis",
-    description: "Ruby Nodes participated in Avail's Goldberg testnet and Clash of Nodes campaign, operated testnet RPC infrastructure and continued into the production network.",
-    facts: ["Goldberg testnet", "Testnet RPC provider", "Genesis operator"],
+    eyebrow: "Zero · LayerZero",
+    title: "From testnet to Zero genesis",
+    description: "Ruby Nodes worked with the Zero team through testnet participation and tooling development, continuing into mainnet as a genesis operator for the network behind ATLAS.",
+    facts: ["Testnet participant", "Genesis operator", "Tooling development"],
   },
 ] satisfies SuccessStoriesData;
 

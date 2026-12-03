@@ -32,7 +32,7 @@ const getFilteredItems = () => {
         ["Hydration", "Acurast", "peaq", "Avail", "zkVerify"].includes(item.project.img.alt)
       )
     ],
-    // Others: Canton, Espresso
+    // Others: Zero, Canton, Espresso
     Others: allItems.Others
   };
 };

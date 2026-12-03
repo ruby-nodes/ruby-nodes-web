@@ -11,7 +11,7 @@ import PharosIcon from "@/assets/logos/pharos.png";
 import PeaqIcon from "@/assets/staking/peaq.svg";
 import ZerogIcon from "@/assets/staking/zerog.png";
 import PolkadotIcon from "@/assets/logos/polkadot.png";
-import EnergyWebIcon from "@/assets/logos/energy-web.png";
+import ZeroIcon from "@/assets/logos/zero.png";
 
 const ecosystems = [
   {
@@ -41,6 +41,21 @@ const ecosystems = [
     button: {
       label: "Learn more",
       href: "https://canton.network/",
+    },
+  },
+  {
+    project: {
+      img: {
+        src: ZeroIcon,
+        alt: "Zero",
+      },
+      href: "https://layerzero.network/zero",
+    },
+    description:
+      "Zero is LayerZero's Layer 1 blockchain, separating execution from verification to support specialized Zones and the ATLAS trading engine.",
+    button: {
+      label: "Our participation",
+      href: "/news/article/1/zero-atlas-mainnet",
     },
   },
   {
@@ -129,20 +144,6 @@ const ecosystems = [
     button: {
       label: "Learn more",
       href: "https://polkadot.com/",
-    },
-  },
-  {
-    project: {
-      img: {
-        src: EnergyWebIcon,
-        alt: "Energy Web",
-      },
-      href: "https://energyweb.org/",
-    },
-    description: "Energy Web builds the decentralised digital trust layer for the energy transition. This enables enterprise-grade solutions for energy and sustainability markets.",
-    button: {
-      label: "Learn more",
-      href: "https://energyweb.org/",
     },
   },
 ];

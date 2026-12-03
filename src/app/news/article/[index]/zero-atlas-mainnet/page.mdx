@@ -1,0 +1,53 @@
+export const articleMetadata = {
+  title: "Zero and ATLAS Are Live: Ruby Nodes at Genesis",
+  description: "From testnet to genesis, Ruby Nodes supports Zero with validator operations and security-focused tooling as ATLAS brings global markets onchain.",
+  date: new Date("2026-12-03"),
+  imgSrc: "/Zero_Atlas_Ruby.png",
+  slug: "zero-atlas-mainnet",
+};
+
+Zero mainnet has launched, and **LayerZero ATLAS is now live**. Together, they bring a new blockchain architecture and an integrated trading engine into production, with the ambition to make global markets continuous, verifiable, and accessible through many different venues.
+
+For Ruby Nodes, this launch builds on work that began before genesis. We participated in Zero's testnet, developed tooling, and worked with the team ahead of mainnet. Now, as a **genesis operator**, we help secure the network behind that ambition. LayerZero names Ruby Nodes among its [genesis validators](https://layerzero.network/blog/zero-genesis-validators), a cohort spanning financial services, technology, and blockchain infrastructure.
+
+### A different way to scale execution
+
+Zero's most consequential design choice is the separation of **execution from verification**. Block Producers execute application workloads and generate cryptographic proofs. Validators can check those proofs without repeating the full computation. The architecture aims to increase execution capacity while keeping participation in verification economical. [LayerZero's technical overview](https://layerzero.network/blog/zero-the-decentralized-multi-core-world-computer) explains the reasoning behind that split.
+
+Applications run in **Atomicity Zones**: specialized execution environments sharing Zero's underlying security and settlement infrastructure. This gives trading, payments, and general-purpose computation room to develop around their own requirements. The design combines parallel scheduling through FAFO, state storage through QMDB, Jolt Pro proving, and SVID data distribution. Each addresses a different constraint on scaling a network.
+
+For infrastructure operators, that is an interesting proposition. More execution capacity need not require every validator to become a replica of the most demanding execution machine. The value lies in how the architecture distributes work, as well as how quickly it performs it.
+
+### ATLAS brings the trading lifecycle together
+
+**ATLAS—Aggregated Trading Liquidity and Settlement—integrates matching, clearing, settlement, and risk management** beneath the venues where users trade. Venues retain their own products and customer relationships, while connecting to a shared market engine. ATLAS has no competing retail frontend of its own. [LayerZero's introduction](https://layerzero.network/blog/introducing-atlas) sets out this model.
+
+That matters commercially as well as technically. A venue can concentrate on distribution and the trading experience without rebuilding an exchange backend. Bringing related market functions into one stack also reduces the number of separate systems that need to reconcile obligations after a trade.
+
+LayerZero advertises initial capacity above **250,000 transactions per second**. Its internal tests reported approximately **1.5 million orders per second** and **850 microseconds median latency**. These are published capacity and test figures, rather than measurements of sustained public-mainnet activity; order-processing latency is also distinct from final settlement across Zones. [Published launch figures](https://layerzero.network/blog/zero-genesis-validators).
+
+The [initial venue announcement](https://layerzero.network/blog/atlas-day-one-venues) includes GTE, Based, PERPTools, Defined, Globe, GRID, LiquidEdge, MöB, Vision Makers, and Laserbeam. That range gives the shared engine multiple routes to users, with each venue building its own proposition.
+
+### Security from the protocol to the operator
+
+Zero's security model was an important part of our preparation. At the protocol level, the Beacon Chain verifies execution evidence before accepting a Zone's settled state. Its launch design combines validity proofs—or a re-execution fallback—with independent guardian signatures. Guardians check execution separately, adding another verification layer. [The Beacon Chain documentation](https://docs.layerzero.network/chain/beacon-chain) describes these checks and the distinction between ordering and settlement.
+
+The operator side deserves the same care. Zero's key-generation workflow includes explicit protections for handling signing material, including process hardening and measures intended to keep plaintext secrets out of persistent storage. Those requirements were a welcome addition to our existing secure operating setup.
+
+We also developed Zero-specific tooling for **encrypted validator-key storage and recovery checks**. It preserves Zero's registration and signature rules while adding an encrypted storage workflow around the keys. That work makes our tooling contribution tangible: preparing for genesis included attention to how signing material is generated, retained, checked, and recovered.
+
+Protocol verification and secure operations serve complementary purposes. Cryptographic evidence helps establish that the network executed correctly; careful key handling helps protect the operators responsible for consensus. Both belong in the foundation of infrastructure intended to support financial activity.
+
+### An economic model built around participation
+
+ZRO connects network security and activity. It is Zero's gas asset and supports delegated staking. In the initial phase, stake is distributed equally across genesis validators; individual validator selection comes later. Readers considering participation should review the [current staking terms](https://staking.layerzero.network/zro-staking-terms/2026-11-17.md), including withdrawal conditions and variable rewards.
+
+ATLAS adds a venue economy. Open venues receive fee rebates based on ZRO stake and/or volume. After those rebates, **25% of remaining fees goes to market creators and 75% to buying and burning ZRO**, according to the [published economics](https://layerzero.network/blog/introducing-atlas). The model gives distribution, market creation, and liquidity provision distinct roles in growing activity.
+
+### Partners make the infrastructure useful
+
+The launch brings together more than validators. Tether announced [USD₮ availability on Zero from day zero](https://tether.io/news/zero-blockchain-launches-with-usdt-from-day-0/), providing an established settlement asset. Pyth's announced ATLAS integration supplies market data. Venues provide access and distribution; infrastructure operators help maintain the network beneath them.
+
+The institutional perspective is also significant. LayerZero's [original Zero announcement](https://www.businesswire.com/news/home/20260210491975/en/LayerZero-Announces-Zero-Blockchain-to-Build-Global-Market-Infrastructure-In-Collaboration-with-Citadel-Securities-The-Depository-Trust-Clearing-Corporation-Intercontinental-Exchange-With-Strategic-Investment-in-ZRO-from-Citadel-Securities) describes Citadel Securities contributing market-structure expertise and investing in ZRO, DTCC investigating tokenization and collateral applications, and ICE examining potential trading and clearing uses. These collaborations bring practical financial-market requirements into the discussion as the network develops.
+
+For Ruby Nodes, this is the appeal of working with Zero: a technically ambitious network paired with a concrete market infrastructure product and partners contributing different parts of the ecosystem. Our involvement runs from testnet participation and tooling development to genesis operations. We are proud to continue that work as Zero and ATLAS move into production.
