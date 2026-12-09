@@ -1,0 +1,49 @@
+export const articleMetadata = {
+  title: "Ruby Nodes brings Sui Consensus Observer access to Frankfurt",
+  description: "Tested since release and shaped through close cooperation with the Mysten Labs core team, our Sui Consensus Observer service gives teams a practical route to consensus data—with infrastructure now in Frankfurt.",
+  date: new Date("2026-12-09"),
+  imgSrc: "/ruby-sui-stack.png",
+  slug: "sui-consensus-observer",
+};
+
+Building on Sui sometimes means looking beyond the standard RPC view. For teams working with consensus data, the infrastructure behind that access matters: how it is operated, where it runs, and how closely its operators follow upstream development.
+
+At Ruby Nodes, we have been testing Sui’s Consensus Observer feature since its release. We have worked closely with the Mysten Labs core team, contributed proposed improvements upstream, and moved our observer infrastructure to Frankfurt to place it closer to validators.
+
+We now offer that operational experience through our **Sui Consensus Observer service**.
+
+## From early testing to a service you can use
+
+A consensus observer fullnode receives and processes consensus blocks alongside its normal checkpoint synchronization. It observes consensus without receiving validator voting power.
+
+That distinction matters when planning an integration. Access to an ordinary fullnode RPC endpoint does not automatically provide access to raw consensus data. Teams that need an observer should plan for the infrastructure and connectivity that support it.
+
+Our service gives you two ways to get started:
+
+- **Relay access for your own observer**, so you can operate your infrastructure while using our relay.
+- **A managed observer fullnode in OVH Frankfurt**, with private vRack connectivity to our relay included.
+
+Whether you want to run the node yourself or have us manage it, the goal is straightforward: make observer infrastructure easier to adopt and operate.
+
+## Working with the upstream team
+
+Our involvement goes beyond deploying the software. Testing the feature and working closely with the Mysten Labs core team have also led us to propose changes to Sui itself:
+
+- [**PR #28610: Remove inactive peers from subscription accounting**](https://github.com/MystenLabs/sui/pull/28610) proposes removing stale subscription entries after a peer’s final stream disconnects.
+- [**PR #28828: Add runtime observer allowlist management**](https://github.com/MystenLabs/sui/pull/28828) proposes changing which observer peers are admitted while the service is running, without a restart.
+
+These are proposed upstream contributions. They reflect our focus on the operational details that become important when running observer infrastructure day to day.
+
+## Frankfurt, chosen for proximity
+
+We moved our observer infrastructure to Frankfurt with validator proximity in mind.
+
+For this service, location is an operational choice. Positioning the infrastructure closer to validators supports our focus on connectivity, alongside ongoing testing and attention to upstream changes.
+
+It also brings our managed observer offering and relay infrastructure together in Frankfurt, with private vRack connectivity available as part of the managed service.
+
+## Build with Ruby Nodes
+
+If your team needs Sui Consensus Observer access, we can help you choose between connecting your own observer and using a managed deployment.
+
+[**Explore our Sui Consensus Observer service**](/sui-consensus-observer), or email [peter@rubynodes.io](mailto:peter@rubynodes.io) to discuss your setup.

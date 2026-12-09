@@ -19,9 +19,9 @@ const getFilteredItems = () => {
     EVM: allItems.EVM.filter(item => 
       ["Ethereum", "Pharos", "Monad", "Sonic", "0g"].includes(item.project.img.alt)
     ),
-    // Sui: Sui, Walrus, Ika, Seal
+    // Sui: Sui, Walrus, Seal
     Sui: allItems["Non-EVM"].filter(item => 
-      ["Sui", "Walrus", "IKA", "Seal"].includes(item.project.img.alt)
+      ["Sui", "Walrus", "Seal"].includes(item.project.img.alt)
     ),
     // Substrate: Polkadot, Hydration, Acurast, Energy Web, peaq, Avail, zkVerify
     Substrate: [
