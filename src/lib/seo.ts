@@ -71,6 +71,7 @@ export const publicPages = [
   "/protocol-services",
   "/private-infrastructure",
   "/sui-consensus-observer",
+  "/sui-validator-transaction-stream",
   "/canton-validator",
   "/peaq-rpc",
   "/0g-rpc",

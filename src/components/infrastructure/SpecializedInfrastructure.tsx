@@ -14,9 +14,17 @@ const services = [
     name: "Sui Consensus Observer",
     context: "Consensus access · Frankfurt",
     description:
-      "Relay access and managed fullnodes in OVH Frankfurt for Sui consensus data, plus a validator transaction and effects stream.",
+      "Access consensus blocks that can arrive before execution through a relay or managed fullnode in Frankfurt.",
     href: "/sui-consensus-observer",
-    link: "Explore Sui data streams",
+    link: "Explore Consensus Observer",
+  },
+  {
+    name: "Sui Validator Transaction Stream",
+    context: "Transaction data · Frankfurt",
+    description:
+      "Receive transactions, effects and events after validator execution through direct or relay access.",
+    href: "/sui-validator-transaction-stream",
+    link: "Explore transaction streaming",
   },
 ];
 

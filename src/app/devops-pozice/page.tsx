@@ -35,8 +35,8 @@ export default function DevOpsPozicePage() {
           Jsme mladá firma, která se pohybuje v prostředí kryptoměn a poskytuje svou infrastrukturu 
           různým blockchainovým protokolům a aplikacím, které se nad nimi vyvíjejí. V blockchain světě 
           tedy děláme všechno možné - provozujeme validátory, RPC nodes nebo indexery a také si píšeme 
-          své vlastní aplikace a hromady skriptů. Většinou využíváme bare metal providers jako je OVH 
-          nebo CherryServers, kde si pronajímáme výkonné železo nad nímž naše služby provozujeme.
+          své vlastní aplikace a hromady skriptů. Většinou využíváme bare metal providers jako je
+          CherryServers, kde si pronajímáme výkonné železo nad nímž naše služby provozujeme.
         </p>
         
         <p>

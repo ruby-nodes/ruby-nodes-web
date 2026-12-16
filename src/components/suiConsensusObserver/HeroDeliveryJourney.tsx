@@ -37,7 +37,7 @@ export default function HeroDeliveryJourney() {
     <figure className={styles.panel} aria-labelledby="hero-journey-title">
       <header className={styles.header}>
         <span id="hero-journey-title">THE DELIVERY JOURNEY</span>
-        <span>FRANKFURT / OVH</span>
+        <span>FRANKFURT</span>
       </header>
       <div className={styles.routes}>
         <div className={`${styles.route} ${styles.managed}`}>
@@ -52,7 +52,7 @@ export default function HeroDeliveryJourney() {
             title="Ruby relay"
             detail="Validator consensus data"
           />
-          <Transfer title="Private vRack" label="OVH Frankfurt" />
+          <Transfer title="Private vRack" label="Frankfurt" />
           <Stage
             number="02"
             role="PROCESS"
@@ -84,7 +84,7 @@ export default function HeroDeliveryJourney() {
             title="Ruby validator"
             detail="Sui consensus"
           />
-          <Transfer title="Private network" label="OVH Frankfurt" />
+          <Transfer title="Private network" label="Frankfurt" />
           <Stage
             number="02"
             role="FORWARD"
@@ -108,7 +108,7 @@ export default function HeroDeliveryJourney() {
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <strong>OVH Frankfurt</strong>
+        <strong>Frankfurt</strong>
         <span>
           Managed fullnodes include relay access over private vRack networking.
         </span>

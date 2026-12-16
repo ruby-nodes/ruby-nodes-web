@@ -59,7 +59,7 @@ export function SuiConsensusTeaser() {
             <Eyebrow>Sui Consensus Observer · Frankfurt</Eyebrow>
             <h2 id="sui-teaser-title">Get closer to Sui consensus.</h2>
             <p>
-              Relay access and managed fullnodes in OVH Frankfurt. Direct
+              Relay access and managed fullnodes in Frankfurt. Direct
               validator peering is coming soon.
             </p>
           </div>
@@ -87,7 +87,7 @@ export default function SuiConsensusObserver() {
               </h1>
               <p className={styles.lead}>
                 Connect your observer through Ruby’s relay, or choose a
-                Ruby-managed fullnode in OVH Frankfurt with private vRack
+                Ruby-managed fullnode in Frankfurt with private vRack
                 networking and relay access included. Direct validator peering
                 is coming soon.
               </p>
@@ -104,7 +104,7 @@ export default function SuiConsensusObserver() {
               </div>
               <div className={styles.heroFacts}>
                 <span>Access to validator data</span>
-                <span>OVH Frankfurt</span>
+                <span>Frankfurt</span>
                 <span>From $800 / month</span>
               </div>
             </div>
@@ -129,6 +129,8 @@ export default function SuiConsensusObserver() {
                 A Consensus Observer is a Sui fullnode that receives and
                 processes consensus blocks through an observer connection, in
                 addition to its normal checkpoint-based state synchronization.
+                These blocks can be observed before execution, when transaction
+                outcomes are not yet known.
               </p>
               <p>
                 It gives trading teams, data platforms and infrastructure
@@ -136,6 +138,7 @@ export default function SuiConsensusObserver() {
                 fullnode, with no validator voting power. How your application
                 consumes the data depends on your node and integration; ordinary
                 RPC methods do not automatically expose raw consensus blocks.
+                Developed with input from the Mysten Labs/Sui team.
               </p>
             </div>
           </div>
@@ -165,16 +168,19 @@ export default function SuiConsensusObserver() {
                 certified finality.
               </p>
               <p>
-                Building Sui trading or infrastructure systems? Tell us what
-                transaction data you need and discuss access for your workload.
+                Compare the two data paths to choose what your application
+                needs.
               </p>
               <div className={styles.discoveryAction}>
-                <a className={styles.primary} href="https://t.me/pmensik">
-                  Enquire about stream access on Telegram{" "}
+                <Link
+                  className={styles.primary}
+                  href="/sui-validator-transaction-stream"
+                >
+                  Explore the transaction stream{" "}
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
                 <p className={styles.discoveryNotice}>
-                  Contact us to discuss access, pricing and integration.
+                  Direct and relay access are available. Contact us for pricing.
                 </p>
               </div>
             </div>
@@ -213,7 +219,7 @@ export default function SuiConsensusObserver() {
               <span className={styles.number}>02 / LOCATE</span>
               <h3>Bring the node closer</h3>
               <p>
-                Ruby can deploy and operate your fullnode in OVH Frankfurt with
+                Ruby can deploy and operate your fullnode in Frankfurt with
                 private vRack connectivity. The goal is to reduce network
                 distance and operational workload.
               </p>
@@ -244,7 +250,7 @@ export default function SuiConsensusObserver() {
               <p>
                 We have compared validator connectivity across regions,
                 including London and Frankfurt. Deploy alongside Ruby’s
-                infrastructure in OVH Frankfurt with private vRack networking,
+                infrastructure in Frankfurt with private vRack networking,
                 or connect your own observer through our relay.
               </p>
             </div>
@@ -260,7 +266,7 @@ export default function SuiConsensusObserver() {
                 </div>
                 <div>
                   <dt>Frankfurt</dt>
-                  <dd>OVH deployment</dd>
+                  <dd>Infrastructure deployment</dd>
                 </div>
               </dl>
             </div>
@@ -313,10 +319,9 @@ export default function SuiConsensusObserver() {
               <span className={styles.number}>04 / IN DEVELOPMENT</span>
               <h3>Multiple validators. One potential feed.</h3>
               <p>
-                We’re exploring aggregation across participating validators,
-                with deduplication and earliest valid copy delivery.
-                Availability, performance and pricing depend on partners and
-                benchmarking.
+                We’re exploring whether data from multiple participating
+                validators could be aggregated. Availability, design,
+                performance and pricing are not yet established.
               </p>
             </div>
             <a className={styles.secondary} href={contact}>
@@ -377,7 +382,7 @@ export default function SuiConsensusObserver() {
                 <summary>Can Ruby run the fullnode for me?</summary>
                 <p>
                   Yes. A managed fullnode costs $1,650/month, including relay
-                  access. Ruby hosts and operates the node in OVH Frankfurt with
+                  access. Ruby hosts and operates the node in Frankfurt with
                   private vRack networking. There is no additional $800 relay
                   fee. We confirm the deployment scope and integration with your
                   team before deployment.
