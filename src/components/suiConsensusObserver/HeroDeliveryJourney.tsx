@@ -108,7 +108,7 @@ export default function HeroDeliveryJourney() {
         </div>
       </div>
       <figcaption className={styles.caption}>
-        <strong>OVH Frankfurt · Lowest latency</strong>
+        <strong>OVH Frankfurt</strong>
         <span>
           Managed fullnodes include relay access over private vRack networking.
         </span>

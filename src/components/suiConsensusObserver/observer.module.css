@@ -251,6 +251,41 @@
   font-size: 0.94rem;
   margin-top: 1rem;
 }
+.discovery {
+  padding-block: 5.5rem;
+  scroll-margin-top: 6rem;
+}
+.discoveryInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 5rem;
+  padding: 3rem;
+  border: 1px solid var(--observer-border);
+  border-radius: 1.25rem;
+  background: var(--observer-panel);
+}
+.discoveryContent > p {
+  color: var(--observer-muted);
+  font-size: 0.94rem;
+}
+.discoveryContent > p + p {
+  margin-top: 1rem;
+}
+.discoveryAction {
+  margin-top: 1.75rem;
+}
+.discoveryAction .primary {
+  max-width: 100%;
+}
+.discoveryNotice {
+  max-width: 35rem;
+  margin-top: 1rem;
+  color: var(--observer-muted);
+  font-size: 0.85rem;
+}
+.discoveryNotice strong {
+  color: #fff;
+}
 .section {
   padding-block: 5.5rem;
 }
@@ -513,6 +548,7 @@
     padding-top: 4rem;
   }
   .introGrid,
+  .discoveryInner,
   .researchGrid {
     gap: 3rem;
   }
@@ -526,6 +562,7 @@
 @media (max-width: 760px) {
   .heroGrid,
   .introGrid,
+  .discoveryInner,
   .researchGrid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -556,6 +593,9 @@
   .section {
     padding-block: 3.5rem;
   }
+  .discovery {
+    padding-block: 3.5rem;
+  }
   .scope {
     min-height: 0;
   }
@@ -570,6 +610,7 @@
     gap: 1.5rem;
   }
   .contactInner,
+  .discoveryInner,
   .teaserInner {
     padding: 2rem;
   }
@@ -597,6 +638,7 @@
     display: none;
   }
   .contactInner,
+  .discoveryInner,
   .teaserInner {
     padding: 1.5rem;
   }

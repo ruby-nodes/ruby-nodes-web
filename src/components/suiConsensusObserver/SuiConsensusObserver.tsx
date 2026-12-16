@@ -59,8 +59,8 @@ export function SuiConsensusTeaser() {
             <Eyebrow>Sui Consensus Observer · Frankfurt</Eyebrow>
             <h2 id="sui-teaser-title">Get closer to Sui consensus.</h2>
             <p>
-              Relay access and managed fullnodes in OVH Frankfurt for the lowest
-              latency. Direct validator peering is coming soon.
+              Relay access and managed fullnodes in OVH Frankfurt. Direct
+              validator peering is coming soon.
             </p>
           </div>
           <Link className={styles.primary} href="/sui-consensus-observer">
@@ -86,10 +86,10 @@ export default function SuiConsensusObserver() {
                 Sui <span>consensus.</span>
               </h1>
               <p className={styles.lead}>
-                Get the lowest latency from OVH Frankfurt. Connect your observer
-                through Ruby’s relay, or choose a Ruby-managed fullnode with
-                private vRack networking and relay access included. Direct
-                validator peering is coming soon.
+                Connect your observer through Ruby’s relay, or choose a
+                Ruby-managed fullnode in OVH Frankfurt with private vRack
+                networking and relay access included. Direct validator peering
+                is coming soon.
               </p>
               <div className={styles.actions}>
                 <a className={styles.primary} href={contact}>
@@ -98,10 +98,13 @@ export default function SuiConsensusObserver() {
                 <a className={styles.secondary} href="#pricing">
                   Compare options <span aria-hidden="true">↓</span>
                 </a>
+                <a className={styles.secondary} href="#effects-discovery">
+                  Transaction effects stream <span aria-hidden="true">↓</span>
+                </a>
               </div>
               <div className={styles.heroFacts}>
                 <span>Access to validator data</span>
-                <span>Lowest latency · OVH Frankfurt</span>
+                <span>OVH Frankfurt</span>
                 <span>From $800 / month</span>
               </div>
             </div>
@@ -134,6 +137,46 @@ export default function SuiConsensusObserver() {
                 consumes the data depends on your node and integration; ordinary
                 RPC methods do not automatically expose raw consensus blocks.
               </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section
+        id="effects-discovery"
+        className={styles.discovery}
+        aria-labelledby="effects-discovery-title"
+      >
+        <Container>
+          <div className={styles.discoveryInner}>
+            <div>
+              <Eyebrow>Validator transaction stream · Available</Eyebrow>
+              <h2 id="effects-discovery-title">
+                Need transaction effects after execution?
+              </h2>
+            </div>
+            <div className={styles.discoveryContent}>
+              <p>
+                Ruby offers a validator transaction and effects stream alongside
+                its Consensus Observer service. Receive transaction information
+                after validator execution, without waiting for checkpoint
+                certification. The stream is distinct from the observer&apos;s
+                pre-execution consensus data and is not itself proof of
+                certified finality.
+              </p>
+              <p>
+                Building Sui trading or infrastructure systems? Tell us what
+                transaction data you need and discuss access for your workload.
+              </p>
+              <div className={styles.discoveryAction}>
+                <a className={styles.primary} href="https://t.me/pmensik">
+                  Enquire about stream access on Telegram{" "}
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <p className={styles.discoveryNotice}>
+                  Contact us to discuss access, pricing and integration.
+                </p>
+              </div>
             </div>
           </div>
         </Container>
@@ -199,10 +242,10 @@ export default function SuiConsensusObserver() {
                 measurement.
               </h2>
               <p>
-                We compare validator connectivity across key regions to identify
-                the lowest-latency location for our service: OVH Frankfurt.
-                Deploy alongside Ruby’s infrastructure with private vRack
-                networking, or connect your own observer through our relay.
+                We have compared validator connectivity across regions,
+                including London and Frankfurt. Deploy alongside Ruby’s
+                infrastructure in OVH Frankfurt with private vRack networking,
+                or connect your own observer through our relay.
               </p>
             </div>
             <div className={styles.study}>
@@ -213,11 +256,11 @@ export default function SuiConsensusObserver() {
               <dl>
                 <div>
                   <dt>London</dt>
-                  <dd>Best quorum-threshold connectivity proxy</dd>
+                  <dd>Quorum-threshold connectivity proxy studied</dd>
                 </div>
                 <div>
                   <dt>Frankfurt</dt>
-                  <dd>Lowest latency · OVH deployment</dd>
+                  <dd>OVH deployment</dd>
                 </div>
               </dl>
             </div>
