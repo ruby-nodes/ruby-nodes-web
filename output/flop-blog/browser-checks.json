@@ -1,0 +1,165 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "title": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+      "h1": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+      "h1Count": 1,
+      "canonical": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure",
+      "ogImage": "https://rubynodes.io/Flop_Ruby.png",
+      "articleJsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure#article",
+        "headline": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+        "description": "A validator recovery became a public snapshot service. How Ruby Nodes is helping FLOP testnet operators get back in sync.",
+        "datePublished": "2026-12-18T00:00:00.000Z",
+        "image": "https://rubynodes.io/Flop_Ruby.png",
+        "mainEntityOfPage": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure",
+        "publisher": {
+          "@id": "https://rubynodes.io/#organization"
+        }
+      },
+      "images": [
+        {
+          "alt": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+          "loaded": true,
+          "width": 660,
+          "height": 371
+        },
+        {
+          "alt": "Five steps: check source health and chain identity; stop and compress the database; restart the source RPC; publish to R2; verify downloads and restore a node.",
+          "loaded": true,
+          "width": 651,
+          "height": 1667
+        }
+      ],
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "ordinaryOverflow": [],
+      "inlineOverflow": [],
+      "figureWidth": 650.6875,
+      "codeOverflow": [
+        {
+          "width": 651,
+          "scrollWidth": 651,
+          "overflowX": "auto"
+        },
+        {
+          "width": 651,
+          "scrollWidth": 651,
+          "overflowX": "auto"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "title": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+      "h1": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+      "h1Count": 1,
+      "canonical": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure",
+      "ogImage": "https://rubynodes.io/Flop_Ruby.png",
+      "articleJsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure#article",
+        "headline": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+        "description": "A validator recovery became a public snapshot service. How Ruby Nodes is helping FLOP testnet operators get back in sync.",
+        "datePublished": "2026-12-18T00:00:00.000Z",
+        "image": "https://rubynodes.io/Flop_Ruby.png",
+        "mainEntityOfPage": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure",
+        "publisher": {
+          "@id": "https://rubynodes.io/#organization"
+        }
+      },
+      "images": [
+        {
+          "alt": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+          "loaded": true,
+          "width": 350,
+          "height": 197
+        },
+        {
+          "alt": "Five steps: check source health and chain identity; stop and compress the database; restart the source RPC; publish to R2; verify downloads and restore a node.",
+          "loaded": true,
+          "width": 350,
+          "height": 897
+        }
+      ],
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "ordinaryOverflow": [],
+      "inlineOverflow": [],
+      "figureWidth": 350,
+      "codeOverflow": [
+        {
+          "width": 350,
+          "scrollWidth": 586,
+          "overflowX": "auto"
+        },
+        {
+          "width": 350,
+          "scrollWidth": 350,
+          "overflowX": "auto"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "title": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+      "h1": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+      "h1Count": 1,
+      "canonical": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure",
+      "ogImage": "https://rubynodes.io/Flop_Ruby.png",
+      "articleJsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure#article",
+        "headline": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+        "description": "A validator recovery became a public snapshot service. How Ruby Nodes is helping FLOP testnet operators get back in sync.",
+        "datePublished": "2026-12-18T00:00:00.000Z",
+        "image": "https://rubynodes.io/Flop_Ruby.png",
+        "mainEntityOfPage": "https://rubynodes.io/news/article/1/flop-testnet-infrastructure",
+        "publisher": {
+          "@id": "https://rubynodes.io/#organization"
+        }
+      },
+      "images": [
+        {
+          "alt": "Beyond Validation: Building Community Infrastructure for FLOP Network",
+          "loaded": true,
+          "width": 280,
+          "height": 158
+        },
+        {
+          "alt": "Five steps: check source health and chain identity; stop and compress the database; restart the source RPC; publish to R2; verify downloads and restore a node.",
+          "loaded": true,
+          "width": 280,
+          "height": 718
+        }
+      ],
+      "documentWidth": 320,
+      "viewportWidth": 320,
+      "ordinaryOverflow": [],
+      "inlineOverflow": [],
+      "figureWidth": 280,
+      "codeOverflow": [
+        {
+          "width": 280,
+          "scrollWidth": 586,
+          "overflowX": "auto"
+        },
+        {
+          "width": 280,
+          "scrollWidth": 280,
+          "overflowX": "auto"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "newsListed": true,
+  "homepageListed": true,
+  "canonicalRedirect": true,
+  "sitemapListed": true
+}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1640" viewBox="0 0 640 1640" role="img" aria-labelledby="flow-title flow-description">
+  <title id="flow-title">From snapshot to operator</title>
+  <desc id="flow-description">Check source RPC health, genesis and finalized block hashes. Stop gracefully and compress the database. Restart the source RPC while retaining the archive. After RPC recovery, publish the archive, checksums and manifests to Cloudflare R2. Operators verify download integrity, restore the database and check synchronization.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L8 5L1 9" fill="none" stroke="#F06B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="640" height="1640" rx="24" fill="#060815"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="32" y="62" fill="#FFFFFF" font-size="38" font-weight="700">From snapshot to operator</text>
+    <text x="32" y="111" fill="#F06B78" font-size="32">FLOP testnet workflow</text>
+  </g>
+  <g fill="none" stroke="#F06B78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 368V418" marker-end="url(#arrow)"/>
+    <path d="M320 640V684"/><path d="M320 684H292V726" marker-end="url(#arrow)"/>
+    <path d="M320 684H608V1018H320"/><path d="M292 948V1018H320"/>
+    <path d="M320 1018V1035M320 1088V1100" marker-end="url(#arrow)"/>
+    <path d="M320 1330V1390" marker-end="url(#arrow)"/>
+  </g>
+  <circle cx="320" cy="684" r="7" fill="#F06B78"/><circle cx="320" cy="1018" r="7" fill="#F06B78"/>
+  <g>
+    <rect x="32" y="156" width="576" height="212" rx="20" fill="#10121F" stroke="#353B52" stroke-width="2"/>
+    <path d="M33 184V340" stroke="#F06B78" stroke-width="3"/>
+    <text x="64" y="211" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">1 · Check the source</text>
+    <text x="64" y="267" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#A3A6BE">
+      <tspan x="64" dy="0">Health, genesis and</tspan><tspan x="64" dy="44">finalized block hashes.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="32" y="428" width="576" height="212" rx="20" fill="#10121F" stroke="#353B52" stroke-width="2"/>
+    <path d="M33 456V612" stroke="#F06B78" stroke-width="3"/>
+    <text x="64" y="483" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">2 · Create a snapshot</text>
+    <text x="64" y="539" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#A3A6BE">
+      <tspan x="64" dy="0">Stop gracefully.</tspan><tspan x="64" dy="44">Compress the database.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="32" y="736" width="520" height="212" rx="20" fill="#10121F" stroke="#353B52" stroke-width="2"/>
+    <path d="M33 764V920" stroke="#F06B78" stroke-width="3"/>
+    <text x="64" y="791" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">3 · Recover source RPC</text>
+    <text x="64" y="847" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#A3A6BE">
+      <tspan x="64" dy="0">Restart the source RPC.</tspan><tspan x="64" dy="44">Confirm recovery.</tspan>
+    </text>
+  </g>
+  <g transform="translate(608 838)">
+    <circle r="24" fill="#060815"/>
+    <g fill="#1C1E2C" stroke="#F06B78" stroke-width="2" stroke-linejoin="round"><rect x="-17" y="-14" width="34" height="29" rx="3"/><path d="M-19 -18H19V-10H-19Z"/><path d="M-6 0H6" fill="none"/></g>
+  </g>
+  <text x="32" y="1073" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#F06B78">Upload after RPC recovery</text>
+  <g>
+    <rect x="32" y="1118" width="576" height="212" rx="20" fill="#10121F" stroke="#353B52" stroke-width="2"/>
+    <path d="M33 1146V1302" stroke="#F06B78" stroke-width="3"/>
+    <text x="64" y="1173" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">4 · Publish to R2</text>
+    <text x="64" y="1229" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#A3A6BE">
+      <tspan x="64" dy="0">Upload the archive,</tspan><tspan x="64" dy="44">checksums and manifests.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="32" y="1408" width="576" height="212" rx="20" fill="#10121F" stroke="#353B52" stroke-width="2"/>
+    <path d="M33 1436V1592" stroke="#F06B78" stroke-width="3"/>
+    <text x="64" y="1463" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">5 · Restore a node</text>
+    <text x="64" y="1519" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#A3A6BE">
+      <tspan x="64" dy="0">Verify the checksum.</tspan><tspan x="64" dy="44">Restore, then sync.</tspan>
+    </text>
+  </g>
+</svg>

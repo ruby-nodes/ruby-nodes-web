@@ -1,0 +1,101 @@
+import { MdxImage } from "@/components/mdx/image";
+
+export const articleMetadata = {
+  title:
+    "Beyond Validation: Building Community Infrastructure for FLOP Network",
+  description:
+    "A validator recovery became a public snapshot service. How Ruby Nodes is helping FLOP testnet operators get back in sync.",
+  date: new Date("2026-12-18"),
+  imgSrc: "/Flop_Ruby.png",
+  slug: "flop-testnet-infrastructure",
+};
+
+A slow validator sync became the starting point for our latest public service on the FLOP testnet.
+
+After a database migration, our validator node was struggling to catch up. We recovered it using a fresh snapshot from our synchronized RPC node, preserving its identity along the way. That experience led to a practical question: could we make the same recovery path easier for other operators?
+
+The result is a [public FLOP testnet snapshot service](https://flop-testnet.snapshots.rubynodes.io/), backed by a publication pipeline, downloadable archives, and a helper that verifies and unpacks the files. It builds on the node operations, qualification work, and RPC infrastructure we have been developing since late November.
+
+## Learning the network by operating it
+
+Ruby Nodes began participating in the FLOP testnet with an observer node and archive RPC. Running that infrastructure gave us a foundation for checking synchronization, comparing finalized block hashes, and working through the network's operational requirements.
+
+Early December brought hardware qualification and upgrades, external P2P connectivity checks, session key management, and data availability endpoint configuration. That work carried our sponsored onboarding forward, and **Ruby Nodes is now part of FLOP's active validator set**.
+
+The [public onboarding thread](https://github.com/flop-labs/network/issues/859) records that progress, along with our subsequent recovery updates.
+
+Behind those milestones were familiar operator tasks: upgrading nodes, managing growing databases, preserving identity through maintenance, and investigating synchronization behavior. The snapshot service grew directly out of that work.
+
+## From a slow sync to a working recovery
+
+After a database migration, our validator node was making slow synchronization progress. We investigated trie and RocksDB caches, transaction pool settings, peer connectivity, memory pressure, swap, out-of-memory events, and finality.
+
+Our synchronized RPC node provided a useful recovery point. We created a fresh snapshot, transferred it to the validator, and restored the database while preserving the node's identity. On December 18, the validator node was successfully restored using that snapshot.
+
+The recovery demonstrated the value of having a usable copy of recent chain state close at hand. Making that useful to other operators required more than uploading an archive, though. We needed a process for checking the source, capturing the database, recovering the source service after interruption, and publishing files that people could verify.
+
+## Building the snapshot pipeline
+
+The pipeline begins by checking the source node's health and genesis identity, then comparing a finalized block hash with a reference. Publication depends on the source passing those checks.
+
+For the RocksDB capture, the process gracefully stops the source node and creates a Zstandard-compressed archive. It then restarts the RPC before continuing with upload and publication.
+
+The archive is split into downloadable parts, with checksums and manifests describing the published files. Resumable uploads send the snapshot to Cloudflare R2, allowing downloads to run independently of the node host.
+
+<figure>
+  <MdxImage
+    src="/flop-snapshot-pipeline.png"
+    alt="Five steps: check source health and chain identity; stop and compress the database; restart the source RPC; publish to R2; verify downloads and restore a node."
+    width={640}
+    height={1640}
+    className="w-full h-auto rounded-md"
+  />
+  <figcaption>
+    The source RPC returns to service before upload. R2 serves the snapshot
+    downloads independently of the node host.
+  </figcaption>
+</figure>
+
+Recovery of the source service is part of the design. A persistent recovery marker and an independent systemd recovery mechanism help bring the RPC back after an interrupted job. We tested recovery after forced termination during this work.
+
+The service is configured to publish **every two hours when the source is healthy**, retaining the latest two snapshots. The [public snapshot index](https://flop-testnet-snapshot-data.rubynodes.io/flop/testnet/pruned/snapshots.json) provides metadata for operators who want to integrate downloads into their own workflows.
+
+The whole snapshot generation and publication process is fast, typically taking **around 12 minutes** to produce and publish a compact archive of approximately **17 GiB**, ready for other operators to download.
+
+Validator keys are excluded from the published snapshots.
+
+## A smaller footprint for public RPC
+
+Our public RPC runs separately from the validator and has no validator keys. It now uses a **pruned database**.
+
+The storage difference was substantial in our observations. The archive RPC database had grown to approximately 743 GiB, while the pruned database measured approximately 26–29 GiB, a reduction of roughly 96% for the databases we measured.
+
+Those measurements helped guide our infrastructure choices. They are observations from our setup, rather than a sizing guarantee for another deployment.
+
+The public endpoints are:
+
+- HTTPS: [flop-testnet-rpc.rubynodes.io](https://flop-testnet-rpc.rubynodes.io)
+- WebSocket: `wss://flop-testnet-rpc.rubynodes.io`
+
+Applications using these endpoints should account for pruning when requesting historical state.
+
+## Using the snapshots
+
+The [snapshot portal](https://flop-testnet.snapshots.rubynodes.io/) provides the downloads and a restoration guide. To download the helper:
+
+```bash
+curl -fsSLo download-snapshot.sh \
+  https://flop-testnet.snapshots.rubynodes.io/download-snapshot.sh
+```
+
+Inspect the downloaded script, then run:
+
+```bash
+bash download-snapshot.sh
+```
+
+The helper checks the manifest, verifies each downloaded part against its SHA-256 checksum, and extracts the snapshot into a new directory. It refuses to overwrite an existing unpacked directory. It does not stop, modify, or start your node; applying the extracted database is a separate operator step.
+
+Checksums verify download integrity. Community snapshots are not protocol-authenticated, so follow the guide's compatibility checks, preserve your node identity and keys, and check finalized state after startup.
+
+For Ruby Nodes, this service turns an operational problem into shared infrastructure. The recovery path we needed for our own node is now available as a practical starting point for other FLOP testnet operators.
